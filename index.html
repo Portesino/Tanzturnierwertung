@@ -30,7 +30,7 @@
     .topbar-inner, main { width: min(1540px, calc(100% - 64px)); margin: 0 auto; }
     .topbar-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .brand { display: flex; align-items: center; gap: 13px; font-size: 15px; font-weight: 750; letter-spacing: -.02em; }
-    .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 12px; color: var(--ink); background: var(--orange); font-size: 18px; }
+    .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 12px; color: var(--ink); background: var(--green); font-size: 18px; }
     .top-actions { display: flex; align-items: center; gap: 10px; }
     .file-input-hidden { display: none; }
     .save-state { display: inline-flex; align-items: center; gap: 7px; color: #c3d1c7; font-size: 12px; margin-right: 7px; }
@@ -81,7 +81,7 @@
     th.pin { z-index: 4; background: #f7f8f3; }
     tbody tr:hover .pin { background: #fafbf7; }
     .pin-one { left: 0; }
-    .pin-two { left: 45px; }
+    .pin-two { left: 85px; }
     .col-rank { width: 45px; min-width: 45px; text-align: center; }
     .col-person { min-width: 150px; }
     .col-club { min-width: 175px; }
@@ -184,7 +184,7 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><span>TURNIERWERTUNG <span style="font-weight:450;color:#b8c5bb">/ Rechner</span></span></div>
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>TURNIERWERTUNG <span style="font-weight:450;color:#b8c5bb">/ meine VVB Tanzturnier</span></span></div>
       <div class="top-actions">
         <span class="save-state" id="saveState"><span class="save-dot"></span>Automatisch gespeichert</span>
         <a class="button dark-secondary small" href="auswertung.html" title="Plätze 1 bis 3 anzeigen">🏆&nbsp; Auswertung</a>
@@ -199,9 +199,6 @@
   <main>
     <section class="intro">
       <div>
-        <p class="eyebrow">meine VVB Tanzturnier </p>
-        <h1>Turnierauswertung.</h1>
-        <p class="subtitle">Wertungen erfassen, Ergebnisse vergleichen und Platzierungen sofort sehen.</p>
       </div>
       <div class="event-field">
         <label for="eventName">Veranstaltung</label>
@@ -238,12 +235,12 @@
         <table>
           <thead>
             <tr>
-              <th class="pin pin-one col-rank">Pl.</th>
+              <th class="pin pin-one col-start">Startplatz</th>
               <th class="pin pin-two col-person">Starter</th>
               <th class="col-club">Verein</th>
               <th class="col-category">Altersklasse</th>
               <th class="col-category">Sparte</th>
-              <th class="col-start">Startplatz</th>
+              <th class="col-rank">Pl.</th>
               <th class="score-head">Punkt 1</th><th class="score-head">Punkt 2</th><th class="score-head">Punkt 3</th>
               <th class="score-head">Punkt 4</th><th class="score-head">Punkt 5</th><th class="score-head">Punkt 6</th>
               <th class="score-head">Punkt 7</th>
@@ -490,12 +487,12 @@
         const scoreTitle = result.score === null ? "" : `${result.complete ? "Endwertung" : "Zwischenstand"} · ${result.count} von 7 Wertungen`;
         const maxTitle = result.tieBreakScore === null ? "Noch keine Streichwertung (ab 3 Einzelwertungen)" : "Höchste Wertung / Streichwertung bei Punktgleichstand";
         return `        <tr data-id="${escapeHtml(entry.id)}" class="${entry.withdrawn ? "is-withdrawn" : ""}">
-        <td class="pin pin-one col-rank"><span class="rank-pill ${entry.withdrawn ? "withdrawn" : rankClass}">${entry.withdrawn ? "A" : rank ?? "–"}</span></td>
-        <td class="pin pin-two col-person"><div class="person-name">${escapeHtml(entry.name)}</div><div class="person-detail">${entry.withdrawn ? "Ausgefallen" : escapeHtml(entry.division)}</div></td>
+          <td class="pin pin-one col-start"><input class="number-input start-input" type="number" min="1" step="1" value="${entry.start}" aria-label="Startplatz für ${escapeHtml(entry.name)}" data-action="start"></td>
+          <td class="pin pin-two col-person"><div class="person-name">${escapeHtml(entry.name)}</div><div class="person-detail">${entry.withdrawn ? "Ausgefallen" : escapeHtml(entry.division)}</div></td>
           <td class="col-club" title="${escapeHtml(entry.club)}">${escapeHtml(entry.club || "–")}</td>
           <td class="col-category">${escapeHtml(entry.age)}</td>
           <td class="col-category">${escapeHtml(entry.division)}</td>
-          <td class="col-start"><input class="number-input start-input" type="number" min="1" step="1" value="${entry.start}" aria-label="Startplatz für ${escapeHtml(entry.name)}" data-action="start"></td>
+          <td class="col-rank"><span class="rank-pill ${entry.withdrawn ? "withdrawn" : rankClass}">${entry.withdrawn ? "A" : rank ?? "–"}</span></td>
           ${entry.scores.map((score, index) => `<td class="score-cell"><input class="number-input" type="number" min="0" max="100" step="1" value="${score ?? ""}" placeholder="–" aria-label="Punktzahl ${index + 1} für ${escapeHtml(entry.name)}" data-score="${index}" ${entry.withdrawn ? "disabled title=\"Starter ist ausgefallen\"" : ""}></td>`).join("")}
           <td class="result-cell ${scoreClass}" title="${scoreTitle}">${resultValue(result.score)}</td>
           <td class="result-cell ${result.max === null ? "muted" : ""}" title="${maxTitle}">${resultValue(result.max)}</td>
